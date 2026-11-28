@@ -1,0 +1,332 @@
+
+/* =========================================
+   HOMEVALUE - GLOBAL THEME VARIABLES
+========================================= */
+
+:root {
+    --accent: #16a085;
+    --accent-hover: #11856f;
+    --radius: 16px;
+    --transition: all 0.25s ease;
+}
+
+[data-theme="light"] {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-alt: #edf2f5;
+    --text: #172b3a;
+    --muted: #718096;
+    --border: #e2e8f0;
+    --shadow: 0 8px 30px rgba(15, 35, 50, 0.06);
+}
+
+[data-theme="dark"] {
+    --bg: #101820;
+    --surface: #1a2632;
+    --surface-alt: #243442;
+    --text: #edf4f7;
+    --muted: #a2b1bd;
+    --border: #334553;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================
+   APPLICATION BACKGROUND
+========================================= */
+
+.stApp {
+    background: var(--bg);
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.block-container {
+    max-width: 1440px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+h1, h2, h3, h4, p, label {
+    color: var(--text);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.app-header {
+    padding: 34px 38px;
+    margin-bottom: 30px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #153c48, #147d70);
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(15, 70, 75, 0.16);
+}
+
+.app-header h1 {
+    color: #ffffff !important;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 8px 0;
+}
+
+.app-header h1 span {
+    color: #65e6c4;
+}
+
+.app-header p {
+    color: #d7eeea !important;
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.header-tag {
+    color: #8cebd4;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    margin: 25px 0 15px;
+}
+
+.section-heading h3 {
+    font-size: 1.35rem;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 21px;
+    min-height: 115px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    color: var(--text);
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 8px 0 3px;
+}
+
+.stat-caption {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   PREDICTION RESULT
+========================================= */
+
+.prediction-card {
+    padding: 35px;
+    margin: 22px 0;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #123f49, #13866f);
+    box-shadow: 0 12px 35px rgba(16, 100, 90, 0.18);
+}
+
+.prediction-label {
+    color: #b9e9dd;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.prediction-price {
+    color: #ffffff;
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-weight: 850;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+.prediction-note {
+    color: #d2eee6;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   PROPERTY SUMMARY
+========================================= */
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.summary-card h4 {
+    font-size: 1.1rem;
+    margin: 0 0 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.summary-item strong {
+    color: var(--text);
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+/* =========================================
+   FORM CONTAINERS
+========================================= */
+
+div[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+div[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 9px;
+}
+
+.stTextInput input,
+.stNumberInput input {
+    border-color: var(--border);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.stButton button,
+.stFormSubmitButton button {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 0.65rem 1.3rem;
+    transition: var(--transition);
+}
+
+.stButton button:hover,
+.stFormSubmitButton button:hover {
+    background: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+section[data-testid="stSidebar"] {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.app-footer {
+    text-align: center;
+    margin-top: 55px;
+    padding: 22px 10px;
+    border-top: 1px solid var(--border);
+}
+
+.app-footer p {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.app-footer span {
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .app-header {
+        padding: 25px 22px;
+    }
+
+    .app-header h1 {
+        font-size: 2.3rem;
+    }
+
+    .prediction-card {
+        padding: 25px 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+}
