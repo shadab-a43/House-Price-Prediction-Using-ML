@@ -33,3 +33,9 @@ dist/
 
 # Logs
 *.log
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+
+# Generated files
+.streamlit/cache/
