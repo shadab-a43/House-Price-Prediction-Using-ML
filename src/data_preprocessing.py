@@ -5,10 +5,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-# --------------------------------------------------
-# 1. Define Feature Columns
-# --------------------------------------------------
-
 NUMERICAL_FEATURES = [
     "BHK",
     "Size_sqft",
@@ -31,12 +27,20 @@ CATEGORICAL_FEATURES = [
 TARGET_COLUMN = "Price"
 
 
-def build_preprocessor():
+def build_preprocessor(additional_numerical_features=None):
     """
     Creates a fresh preprocessing pipeline.
 
-    Fit only on training data to prevent data leakage.
+    Additional numerical features can be supplied when needed.
+    The pipeline must be fitted only on training data.
     """
+
+    numerical_features = NUMERICAL_FEATURES.copy()
+
+    if additional_numerical_features:
+        for feature in additional_numerical_features:
+            if feature not in numerical_features:
+                numerical_features.append(feature)
 
     numerical_pipeline = Pipeline(
         steps=[
@@ -54,8 +58,16 @@ def build_preprocessor():
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ("numerical", numerical_pipeline, NUMERICAL_FEATURES),
-            ("categorical", categorical_pipeline, CATEGORICAL_FEATURES),
+            (
+                "numerical",
+                numerical_pipeline,
+                numerical_features,
+            ),
+            (
+                "categorical",
+                categorical_pipeline,
+                CATEGORICAL_FEATURES,
+            ),
         ],
         remainder="drop",
     )
