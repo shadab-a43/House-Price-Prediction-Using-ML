@@ -124,13 +124,24 @@ st.html("""
     color: var(--text) !important;
 }
 
+/* Keep Streamlit header visible */
+
 header[data-testid="stHeader"] {
-    display: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1000 !important;
 }
 
+/* Keep toolbar available */
+
 [data-testid="stToolbar"] {
-    display: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 }
+
+/* Hide unnecessary decoration */
 
 [data-testid="stDecoration"] {
     display: none !important;
@@ -142,6 +153,27 @@ header[data-testid="stHeader"] {
 
 [data-testid="stStatusWidget"] {
     display: none !important;
+}
+
+/* Keep sidebar controls visible */
+
+[data-testid="stSidebarCollapse"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarExpandButton"],
+[data-testid="stSidebarCollapsedControl"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+[data-testid="collapsedControl"] {
+    display: flex !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="collapsedControl"] button {
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 [data-testid="stAppViewBlockContainer"] {
@@ -163,10 +195,6 @@ header[data-testid="stHeader"] {
 
 [data-testid="stSidebar"] > div {
     padding: 1.5rem 1.1rem !important;
-}
-
-[data-testid="stSidebar"] * {
-    color: var(--white) !important;
 }
 
 .brand {
@@ -633,6 +661,82 @@ div[data-baseweb="input"] > div:focus-within {
     .section-heading {
         padding: 14px !important;
     }
+}
+
+
+/* ==================================================
+   SIDEBAR COLLAPSE / EXPAND ARROWS
+   BOTH << AND >> PURE BLACK + EXTRA BOLD
+   ================================================== */
+
+/* Target both sidebar controls */
+
+[data-testid="stSidebarCollapse"] button,
+[data-testid="collapsedControl"] button,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarExpandButton"],
+[data-testid="stSidebarCollapsedControl"] button {
+
+    color: #000000 !important;
+    background: #EAF1FA !important;
+
+    border: 1px solid #91B0D8 !important;
+    border-radius: 9px !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force SVG arrow color to black */
+
+[data-testid="stSidebarCollapse"] svg,
+[data-testid="collapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarExpandButton"] svg,
+[data-testid="stSidebarCollapsedControl"] svg {
+
+    color: #000000 !important;
+    stroke: #000000 !important;
+    fill: none !important;
+
+    stroke-width: 3.5px !important;
+    opacity: 1 !important;
+}
+
+/* Force every SVG child/path to thick black */
+
+[data-testid="stSidebarCollapse"] svg *,
+[data-testid="collapsedControl"] svg *,
+[data-testid="stSidebarCollapseButton"] svg *,
+[data-testid="stSidebarExpandButton"] svg *,
+[data-testid="stSidebarCollapsedControl"] svg * {
+
+    color: #000000 !important;
+    stroke: #000000 !important;
+    fill: none !important;
+
+    stroke-width: 3.5px !important;
+    opacity: 1 !important;
+}
+
+/* Keep arrow buttons visible on hover and focus */
+
+[data-testid="stSidebarCollapse"] button:hover,
+[data-testid="collapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"]:hover,
+[data-testid="stSidebarExpandButton"]:hover {
+
+    background: #C5D9F3 !important;
+    color: #000000 !important;
+}
+
+[data-testid="stSidebarCollapse"] button:focus,
+[data-testid="collapsedControl"] button:focus,
+[data-testid="stSidebarCollapseButton"]:focus,
+[data-testid="stSidebarExpandButton"]:focus {
+
+    outline: 2px solid #000000 !important;
+    outline-offset: 2px !important;
 }
 
 </style>
