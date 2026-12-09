@@ -1,8 +1,13 @@
 
 from pathlib import Path
 import sys
+import html
 
 import streamlit as st
+
+# --------------------------------------------------
+# PROJECT AND MODEL
+# --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -10,15 +15,20 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.prediction import predict_price
 
 
+# --------------------------------------------------
+# PAGE CONFIGURATION
+# --------------------------------------------------
+
 st.set_page_config(
-    page_title="Property AI | Price Predictor",
+    page_title="Property AI | Smart Price Predictor",
     page_icon="🏡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
+
 # --------------------------------------------------
-# DEFAULTS AND SESSION STATE
+# DEFAULT FORM VALUES
 # --------------------------------------------------
 
 DEFAULTS = {
@@ -58,8 +68,9 @@ def reset_form():
 
 def format_indian_number(number):
     whole, decimal = f"{float(number):.2f}".split(".")
+
     if len(whole) > 3:
-        last = whole[-3:]
+        last_three = whole[-3:]
         remaining = whole[:-3]
         groups = []
 
@@ -67,317 +78,565 @@ def format_indian_number(number):
             groups.insert(0, remaining[-2:])
             remaining = remaining[:-2]
 
-        whole = ",".join(groups + [last])
+        whole = ",".join(groups + [last_three])
 
     return f"{whole}.{decimal}"
 
 
 # --------------------------------------------------
-# GOOGLE-INSPIRED DESIGN SYSTEM
+# GLOBAL DESIGN SYSTEM
 # --------------------------------------------------
 
-st.markdown(
-    """
-    <style>
-    :root {
-        --blue: #4285F4;
-        --red: #EA4335;
-        --yellow: #FBBC05;
-        --green: #34A853;
-        --navy: #173B75;
-        --ink: #172B4D;
-    }
+st.html("""
+<style>
 
-    html, body, [class*="css"] {
-        font-family: "Segoe UI", Arial, sans-serif;
-    }
+/* ===== COLOR SYSTEM ===== */
 
-    .stApp {
-        background:
-            linear-gradient(
-                120deg,
-                rgba(66,133,244,.16),
-                rgba(234,67,53,.10) 35%,
-                rgba(251,188,5,.13) 65%,
-                rgba(52,168,83,.16)
-            ),
-            #EAF0FA;
-        color: var(--ink);
-    }
+:root {
+    --navy: #172B4D;
+    --navy-2: #243F65;
+    --navy-3: #304F78;
 
+    --sky: #A9C9F5;
+    --sky-2: #C5D9F3;
+    --sky-border: #91B0D8;
+
+    --ice: #EAF1FA;
+    --ice-card: #DCE8F7;
+    --input: #F8FAFE;
+
+    --white: #FFFFFF;
+    --text: #172B4D;
+    --muted: #58708F;
+
+    --shadow:
+        0 8px 24px rgba(23, 43, 77, .10);
+
+    --shadow-hover:
+        0 13px 30px rgba(23, 43, 77, .15);
+}
+
+
+/* ===== APP BACKGROUND ===== */
+
+.stApp {
+    background: var(--ice) !important;
+    color: var(--text) !important;
+}
+
+header[data-testid="stHeader"] {
+    display: none !important;
+}
+
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+[data-testid="stAppDeployButton"] {
+    display: none !important;
+}
+
+[data-testid="stStatusWidget"] {
+    display: none !important;
+}
+
+[data-testid="stAppViewBlockContainer"] {
+    padding-top: 0 !important;
+}
+
+.block-container {
+    max-width: 1750px !important;
+    padding: 1.5rem 2.4rem 3rem !important;
+}
+
+
+/* ===== SIDEBAR ===== */
+
+[data-testid="stSidebar"] {
+    background: var(--navy) !important;
+    border-right: 1px solid #344F76 !important;
+}
+
+[data-testid="stSidebar"] > div {
+    padding: 1.5rem 1.1rem !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--white) !important;
+}
+
+.brand {
+    padding: 16px 5px 28px;
+}
+
+.brand-icon {
+    font-size: 48px;
+    margin-bottom: 14px;
+}
+
+.brand-title {
+    color: white;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.brand-subtitle {
+    color: var(--sky);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    margin-top: 7px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(169, 201, 245, .28);
+    margin: 12px 0 27px;
+}
+
+.sidebar-heading {
+    color: var(--sky);
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.sidebar-description {
+    color: #E0EAF8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.sidebar-card {
+    background: #263F65;
+    border: 1px solid #49658B;
+    border-radius: 19px;
+    padding: 19px;
+    margin-top: 20px;
+    box-shadow: 0 7px 18px rgba(0,0,0,.12);
+}
+
+.sidebar-card-title {
+    color: var(--sky);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .8px;
+    margin-bottom: 13px;
+}
+
+.sidebar-card-content {
+    color: #F0F5FC;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.sidebar-footer {
+    color: #B8CCE7;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+
+/* ===== HERO ===== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #172B4D 0%,
+        #243F65 100%
+    );
+
+    border: 1px solid #3D5B82;
+    border-radius: 28px;
+
+    padding: 43px 48px;
+    margin-bottom: 36px;
+
+    box-shadow:
+        0 16px 36px rgba(23, 43, 77, .20);
+}
+
+.hero::after {
+    content: "⌂";
+    position: absolute;
+    right: 48px;
+    top: -45px;
+    font-size: 220px;
+    line-height: 1;
+    color: #A9C9F5;
+    opacity: .12;
+    pointer-events: none;
+}
+
+.hero-tag {
+    color: var(--sky);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.hero-title {
+    color: white;
+    font-size: clamp(35px, 4vw, 53px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    max-width: 820px;
+    margin-bottom: 17px;
+}
+
+.hero-description {
+    color: #DCE9FA;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 780px;
+}
+
+
+/* ===== PAGE TITLE ===== */
+
+.page-title {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -.7px;
+    margin-bottom: 6px;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+
+/* ===== FORM SECTION CARDS ===== */
+
+[data-testid="stVerticalBlockBorderWrapper"]:has(.section-heading) {
+    background: var(--ice-card) !important;
+    border: 1.5px solid #91A9CA !important;
+    border-radius: 23px !important;
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+
+    box-shadow:
+        0 8px 20px rgba(23, 43, 77, .11),
+        0 2px 5px rgba(23, 43, 77, .05) !important;
+
+    transition: all .2s ease;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:has(.section-heading):hover {
+    border-color: #789BCB !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+
+/* ===== SECTION HEADERS ===== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background: #C5D9F3;
+    border: 1px solid #9FBCE3;
+    border-radius: 17px;
+
+    padding: 18px 21px;
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 4px 12px rgba(23, 43, 77, .08);
+}
+
+.section-number {
+    width: 47px;
+    height: 47px;
+    min-width: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--navy);
+    color: white;
+
+    border-radius: 14px;
+
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.section-title {
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.section-description {
+    color: #405D82;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* ===== INPUT LABELS ===== */
+
+[data-testid="stWidgetLabel"] p {
+    color: var(--navy) !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+
+/* ===== SELECT INPUTS ===== */
+
+div[data-baseweb="select"] > div {
+    background: var(--input) !important;
+    border: 1.5px solid #B4C6DF !important;
+    border-radius: 13px !important;
+    min-height: 53px !important;
+
+    box-shadow:
+        0 3px 8px rgba(23, 43, 77, .06) !important;
+}
+
+div[data-baseweb="select"] span {
+    color: var(--navy) !important;
+    font-size: 16px !important;
+}
+
+div[data-baseweb="select"] > div:focus-within {
+    border: 2px solid #648FCB !important;
+    box-shadow:
+        0 0 0 3px rgba(169, 201, 245, .35) !important;
+}
+
+
+/* ===== TEXT AND NUMBER INPUTS ===== */
+
+div[data-baseweb="input"] > div {
+    background: var(--input) !important;
+    border: 1.5px solid #B4C6DF !important;
+    border-radius: 13px !important;
+    min-height: 53px !important;
+
+    box-shadow:
+        0 3px 8px rgba(23, 43, 77, .06) !important;
+}
+
+div[data-baseweb="input"] input {
+    color: var(--navy) !important;
+    font-size: 16px !important;
+}
+
+div[data-baseweb="input"] > div:focus-within {
+    border: 2px solid #648FCB !important;
+    box-shadow:
+        0 0 0 3px rgba(169, 201, 245, .35) !important;
+}
+
+[data-testid="stNumberInput"] button {
+    background: var(--sky-2) !important;
+    color: var(--navy) !important;
+    border-radius: 10px !important;
+}
+
+
+/* ===== DROPDOWN MENU ===== */
+
+[data-baseweb="popover"] {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+}
+
+[data-baseweb="popover"] ul {
+    background: white !important;
+}
+
+[data-baseweb="popover"] li {
+    color: var(--navy) !important;
+    font-size: 15px !important;
+}
+
+
+/* ===== SUBMIT BUTTON ===== */
+
+.stFormSubmitButton > button {
+    min-height: 59px !important;
+    border: 1px solid var(--navy) !important;
+    border-radius: 15px !important;
+
+    background: var(--navy) !important;
+    color: white !important;
+
+    font-size: 17px !important;
+    font-weight: 900 !important;
+
+    box-shadow:
+        0 8px 18px rgba(23, 43, 77, .20) !important;
+
+    transition: all .2s ease;
+}
+
+.stFormSubmitButton > button:hover {
+    background: var(--navy-2) !important;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(23, 43, 77, .24) !important;
+}
+
+
+/* ===== RESULT CARD ===== */
+
+.result-card {
+    background: linear-gradient(
+        120deg,
+        #172B4D,
+        #263F65
+    );
+
+    border: 1px solid #49658B;
+    border-radius: 25px;
+    padding: 34px;
+
+    color: white;
+
+    box-shadow:
+        0 14px 30px rgba(23, 43, 77, .19);
+
+    margin: 15px 0 26px;
+}
+
+.result-label {
+    color: var(--sky);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+}
+
+.result-price {
+    color: white;
+    font-size: clamp(32px, 5vw, 49px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
+}
+
+.result-description {
+    color: #DCE9FA;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ===== SUMMARY CARDS ===== */
+
+.summary-box {
+    background: var(--input);
+    border: 1px solid #B4C6DF;
+    border-radius: 17px;
+
+    padding: 19px;
+    min-height: 94px;
+
+    box-shadow:
+        0 6px 16px rgba(23, 43, 77, .07);
+
+    margin-bottom: 14px;
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+
+/* ===== EMPTY STATE ===== */
+
+.empty-state {
+    background: #DCE8F7;
+    border: 1px solid #91A9CA;
+    border-radius: 19px;
+
+    padding: 24px;
+    text-align: center;
+
+    color: var(--navy);
+    font-weight: 750;
+
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+}
+
+
+/* ===== ALERTS ===== */
+
+[data-testid="stAlert"] {
+    border-radius: 15px !important;
+}
+
+
+/* ===== FOOTER ===== */
+
+.footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 32px 10px 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width: 768px) {
     .block-container {
-        max-width: 1600px;
-        padding: 1.5rem 2.5rem 3rem;
+        padding: 1rem !important;
     }
-
-    /* SIDEBAR */
-
-    [data-testid="stSidebar"] {
-        background: linear-gradient(160deg, #174EA6, #4285F4);
-        min-width: 285px;
-    }
-
-    [data-testid="stSidebar"] * {
-        color: white !important;
-    }
-
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-        font-size: 16px;
-        line-height: 1.7;
-    }
-
-    .sidebar-brand {
-        font-size: 29px;
-        font-weight: 900;
-        letter-spacing: -.8px;
-        margin-top: 12px;
-    }
-
-    .sidebar-subtitle {
-        font-size: 13px;
-        letter-spacing: 1.4px;
-        opacity: .85;
-        font-weight: 700;
-    }
-
-    .sidebar-card {
-        padding: 16px;
-        border: 1px solid rgba(255,255,255,.3);
-        background: rgba(255,255,255,.13);
-        border-radius: 15px;
-        margin: 18px 0;
-        line-height: 1.7;
-    }
-
-    /* HERO */
 
     .hero {
-        padding: 35px 38px;
-        border-radius: 24px;
-        color: white;
-        background: linear-gradient(110deg, #174EA6, #4285F4);
-        box-shadow: 0 12px 28px rgba(30,80,160,.2);
-        margin-bottom: 24px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .hero::after {
-        content: "⌂";
-        position: absolute;
-        right: 50px;
-        top: -35px;
-        font-size: 180px;
-        font-weight: 900;
-        opacity: .12;
-    }
-
-    .hero-tag {
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        color: #EAF2FF;
-        margin-bottom: 13px;
+        padding: 27px !important;
+        border-radius: 21px !important;
     }
 
     .hero-title {
-        font-size: clamp(30px, 4vw, 46px);
-        line-height: 1.15;
-        font-weight: 900;
-        letter-spacing: -1.5px;
-        margin-bottom: 12px;
-        color: white;
+        font-size: 32px !important;
     }
 
-    .hero-description {
-        max-width: 720px;
-        font-size: 16px;
-        line-height: 1.7;
-        color: #E8F1FF;
+    [data-testid="stVerticalBlockBorderWrapper"]:has(.section-heading) {
+        padding: 13px !important;
     }
 
-    /* FOUR COLOR SECTION HEADERS */
-
-    .section-band {
-        padding: 17px 21px;
-        border-radius: 14px;
-        margin: 8px 0 15px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
+    .section-heading {
+        padding: 14px !important;
     }
+}
 
-    .section-band.blue { background: #4285F4; color: white; }
-    .section-band.red { background: #EA4335; color: white; }
-    .section-band.yellow { background: #FBBC05; color: #26364F; }
-    .section-band.green { background: #34A853; color: white; }
-
-    .section-number {
-        font-size: 27px;
-        font-weight: 900;
-        opacity: .9;
-    }
-
-    .section-name {
-        font-size: 19px;
-        font-weight: 900;
-    }
-
-    .section-help {
-        font-size: 13px;
-        opacity: .9;
-        margin-top: 3px;
-    }
-
-    /* COLORFUL FORM BACKGROUND */
-
-    [data-testid="stVerticalBlockBorderWrapper"] {
-        border: 1px solid rgba(255,255,255,.7);
-        border-radius: 18px;
-        background: rgba(255,255,255,.24);
-        box-shadow: 0 7px 22px rgba(32,55,90,.06);
-        padding: 8px;
-    }
-
-    /* INPUTS */
-
-    label {
-        font-size: 15px !important;
-        font-weight: 750 !important;
-        color: #172B4D !important;
-    }
-
-    [data-testid="stWidgetLabel"] p {
-        font-size: 15px !important;
-        font-weight: 750 !important;
-    }
-
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div {
-        min-height: 51px;
-        border-radius: 11px;
-        background: #FFFFFF;
-        border: 1px solid #D4DFF0;
-    }
-
-    div[data-baseweb="select"] span,
-    div[data-baseweb="input"] input {
-        font-size: 16px !important;
-        color: #172B4D !important;
-    }
-
-    div[data-testid="stNumberInput"] button {
-        background: #E8F0FE;
-        color: #1967D2;
-        border-color: #B9D0F6;
-    }
-
-    /* BUTTONS */
-
-    .stFormSubmitButton > button {
-        min-height: 57px;
-        border: 0;
-        border-radius: 14px;
-        color: white;
-        background: linear-gradient(100deg, #1967D2, #4285F4);
-        font-size: 18px;
-        font-weight: 900;
-        box-shadow: 0 7px 18px rgba(66,133,244,.24);
-    }
-
-    .stFormSubmitButton > button:hover {
-        color: white;
-        background: #174EA6;
-        transform: translateY(-2px);
-    }
-
-    .stButton > button {
-        min-height: 48px;
-        border-radius: 12px;
-        border: 1px solid #4285F4;
-        background: #E8F0FE;
-        color: #174EA6;
-        font-weight: 800;
-    }
-
-    /* RESULT */
-
-    .result-card {
-        padding: 30px;
-        border-radius: 20px;
-        background: linear-gradient(115deg, #137333, #34A853);
-        color: white;
-        box-shadow: 0 12px 27px rgba(52,168,83,.2);
-        margin: 15px 0 22px;
-    }
-
-    .result-label {
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-        color: #E4F5E8;
-    }
-
-    .result-price {
-        font-size: clamp(32px, 5vw, 49px);
-        font-weight: 900;
-        letter-spacing: -1px;
-        margin: 13px 0;
-        overflow-wrap: anywhere;
-        color: white;
-    }
-
-    .result-description {
-        font-size: 14px;
-        color: #E4F5E8;
-        line-height: 1.6;
-    }
-
-    .summary-box {
-        padding: 17px;
-        border-radius: 14px;
-        background: rgba(255,255,255,.75);
-        border: 1px solid #D6E4F7;
-        margin-bottom: 12px;
-        min-height: 90px;
-    }
-
-    .summary-label {
-        font-size: 12px;
-        font-weight: 700;
-        color: #65758E;
-        margin-bottom: 7px;
-    }
-
-    .summary-value {
-        font-size: 16px;
-        font-weight: 850;
-        color: #173B75;
-        overflow-wrap: anywhere;
-    }
-
-    .footer {
-        text-align: center;
-        padding: 28px 10px;
-        color: #51627C;
-        font-size: 13px;
-    }
-
-    @media(max-width: 768px) {
-        .block-container {
-            padding: 1rem;
-        }
-        .hero {
-            padding: 25px;
-        }
-        .hero-title {
-            font-size: 31px;
-        }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+</style>
+""")
 
 
 # --------------------------------------------------
@@ -385,197 +644,281 @@ st.markdown(
 # --------------------------------------------------
 
 with st.sidebar:
-    st.markdown(
-        """
-        <div style="padding:15px 5px 25px;">
-            <div style="font-size:42px;">🏡</div>
-            <div class="sidebar-brand">Property AI</div>
-            <div class="sidebar-subtitle">SMART PRICE PREDICTOR</div>
-        </div>
-        <hr style="border-color:rgba(255,255,255,.3);">
-        """,
-        unsafe_allow_html=True,
-    )
 
-    st.markdown("## ✨ About")
-    st.write(
-        "A Machine Learning powered property price "
-        "estimation application."
-    )
+    st.html("""
+    <div class="brand">
+        <div class="brand-icon">🏡</div>
+        <div class="brand-title">Property AI</div>
+        <div class="brand-subtitle">SMART PRICE PREDICTOR</div>
+    </div>
 
-    st.markdown(
-        """
-        <div class="sidebar-card">
-            <b>🧠 MODEL DETAILS</b><br><br>
-            Algorithm: Gradient Boosting<br>
-            Features: 13<br>
-            Dataset: 5,000 records
-        </div>
-        <div class="sidebar-card">
-            <b>📊 HOW IT WORKS</b><br><br>
-            1. Enter property details<br>
-            2. Submit the form<br>
-            3. View the estimated price
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    <div class="sidebar-divider"></div>
 
-    st.caption("Built with Python · Scikit-learn · Streamlit")
+    <div class="sidebar-heading">✦ About</div>
+
+    <div class="sidebar-description">
+        A Machine Learning powered application
+        for estimating residential property prices.
+    </div>
+
+    <div class="sidebar-card">
+        <div class="sidebar-card-title">🧠 MODEL DETAILS</div>
+        <div class="sidebar-card-content">
+            <b>Algorithm</b><br>
+            Gradient Boosting<br>
+            <b>Input features</b><br>
+            13 property features<br>
+            <b>Dataset</b><br>
+            5,000 records
+        </div>
+    </div>
+
+    <div class="sidebar-card">
+        <div class="sidebar-card-title">📋 HOW IT WORKS</div>
+        <div class="sidebar-card-content">
+            01 &nbsp; Enter property details<br>
+            02 &nbsp; Submit the form<br>
+            03 &nbsp; View estimated price
+        </div>
+    </div>
+
+    <div class="sidebar-footer">
+        Built with Python · Scikit-learn · Streamlit
+    </div>
+    """)
 
 
 # --------------------------------------------------
 # HERO
 # --------------------------------------------------
 
-st.markdown(
-    """
-    <div class="hero">
-        <div class="hero-tag">✦ INTELLIGENT PROPERTY ANALYSIS</div>
-        <div class="hero-title">
-            Discover your property's<br>estimated value.
-        </div>
-        <div class="hero-description">
-            Enter your property information and get an estimated
-            price powered by your trained Machine Learning model.
-        </div>
+st.html("""
+<div class="hero">
+
+    <div class="hero-tag">
+        PROPERTY INTELLIGENCE PLATFORM
     </div>
-    """,
-    unsafe_allow_html=True,
-)
+
+    <div class="hero-title">
+        Find the estimated value<br>
+        of your property.
+    </div>
+
+    <div class="hero-description">
+        Enter property details and discover a
+        model-generated price estimate through
+        intelligent property analysis.
+    </div>
+
+</div>
+""")
 
 
 # --------------------------------------------------
-# FORM
+# FORM INTRODUCTION
 # --------------------------------------------------
 
-st.markdown("## 🏡 Property information")
-st.caption("Complete all three sections to generate your prediction.")
+st.html("""
+<div class="page-title">Property information</div>
 
-with st.form("property_form"):
+<div class="page-description">
+    Provide accurate details for a more meaningful model estimate.
+</div>
+""")
 
-    # BLUE SECTION
-    st.markdown(
-        """
-        <div class="section-band blue">
+
+# --------------------------------------------------
+# PROPERTY FORM
+# --------------------------------------------------
+
+with st.form("property_form", border=False):
+
+    # ===== SECTION 01: LOCATION =====
+
+    with st.container(border=True):
+
+        st.html("""
+        <div class="section-heading">
             <div class="section-number">01</div>
             <div>
-                <div class="section-name">Location details</div>
-                <div class="section-help">Choose the city and locality</div>
+                <div class="section-title">Location details</div>
+                <div class="section-description">
+                    Where is your property located?
+                </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """)
 
-    c1, c2 = st.columns(2)
+        col1, col2 = st.columns(2)
 
-    with c1:
-        city = st.selectbox(
-            "City",
-            ["Bengaluru", "Chandigarh", "Delhi",
-             "Hyderabad", "Mumbai", "Pune"],
-            key="city",
-        )
+        with col1:
+            city = st.selectbox(
+                "City",
+                [
+                    "Bengaluru",
+                    "Chandigarh",
+                    "Delhi",
+                    "Hyderabad",
+                    "Mumbai",
+                    "Pune",
+                ],
+                key="city",
+            )
 
-    with c2:
-        locality = st.text_input("Locality", key="locality")
+        with col2:
+            locality = st.text_input(
+                "Locality",
+                key="locality",
+                placeholder="Enter property locality",
+            )
 
-    # RED SECTION
-    st.markdown(
-        """
-        <div class="section-band red">
+
+    # ===== SECTION 02: PROPERTY DETAILS =====
+
+    with st.container(border=True):
+
+        st.html("""
+        <div class="section-heading">
             <div class="section-number">02</div>
             <div>
-                <div class="section-name">Property details</div>
-                <div class="section-help">Enter size, configuration and furnishing</div>
+                <div class="section-title">Property details</div>
+                <div class="section-description">
+                    Configure the size and characteristics of your property.
+                </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """)
 
-    c1, c2 = st.columns(2)
+        col1, col2 = st.columns(2)
 
-    with c1:
-        property_type = st.selectbox(
-            "Property type",
-            ["Apartment", "Independent House",
-             "Builder Floor", "Villa", "Penthouse"],
-            key="property_type",
-        )
+        with col1:
 
-        bhk = st.number_input(
-            "Bedrooms (BHK)", 1, 5, step=1, key="bhk"
-        )
+            property_type = st.selectbox(
+                "Property type",
+                [
+                    "Apartment",
+                    "Independent House",
+                    "Builder Floor",
+                    "Villa",
+                    "Penthouse",
+                ],
+                key="property_type",
+            )
 
-        size = st.number_input(
-            "Property size (sq. ft.)",
-            1, 50000, step=100, key="size",
-        )
+            bhk = st.number_input(
+                "Bedrooms (BHK)",
+                min_value=1,
+                max_value=5,
+                step=1,
+                key="bhk",
+            )
 
-    with c2:
-        year_built = st.number_input(
-            "Year built", 1900, 2026, step=1, key="year_built"
-        )
+            size = st.number_input(
+                "Property size (sq. ft.)",
+                min_value=1,
+                max_value=50000,
+                step=100,
+                key="size",
+            )
 
-        furnishing = st.selectbox(
-            "Furnishing status",
-            ["Unfurnished", "Semi-Furnished", "Furnished"],
-            key="furnishing",
-        )
+        with col2:
 
-        parking = st.number_input(
-            "Parking spaces", 0, 3, step=1, key="parking"
-        )
+            year_built = st.number_input(
+                "Year built",
+                min_value=1900,
+                max_value=2026,
+                step=1,
+                key="year_built",
+            )
 
-    # YELLOW SECTION
-    st.markdown(
-        """
-        <div class="section-band yellow">
+            furnishing = st.selectbox(
+                "Furnishing status",
+                [
+                    "Unfurnished",
+                    "Semi-Furnished",
+                    "Furnished",
+                ],
+                key="furnishing",
+            )
+
+            parking = st.number_input(
+                "Parking spaces",
+                min_value=0,
+                max_value=3,
+                step=1,
+                key="parking",
+            )
+
+
+    # ===== SECTION 03: FACILITIES =====
+
+    with st.container(border=True):
+
+        st.html("""
+        <div class="section-heading">
             <div class="section-number">03</div>
             <div>
-                <div class="section-name">Nearby facilities & ratings</div>
-                <div class="section-help">Distances and location quality</div>
+                <div class="section-title">
+                    Nearby facilities & ratings
+                </div>
+                <div class="section-description">
+                    Add distances and property location ratings.
+                </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        """)
 
-    c1, c2 = st.columns(2)
+        col1, col2 = st.columns(2)
 
-    with c1:
-        metro = st.number_input(
-            "Metro distance (km)", 0.0, 100.0,
-            step=0.5, key="metro",
-        )
+        with col1:
 
-        school = st.number_input(
-            "School distance (km)", 0.0, 100.0,
-            step=0.5, key="school",
-        )
+            metro = st.number_input(
+                "Metro distance (km)",
+                min_value=0.0,
+                max_value=100.0,
+                step=0.5,
+                key="metro",
+            )
 
-        hospital = st.number_input(
-            "Hospital distance (km)", 0.0, 100.0,
-            step=0.5, key="hospital",
-        )
+            school = st.number_input(
+                "School distance (km)",
+                min_value=0.0,
+                max_value=100.0,
+                step=0.5,
+                key="school",
+            )
 
-    with c2:
-        location_rating = st.number_input(
-            "Location rating (1–10)", 1, 10,
-            step=1, key="location_rating",
-        )
+            hospital = st.number_input(
+                "Hospital distance (km)",
+                min_value=0.0,
+                max_value=100.0,
+                step=0.5,
+                key="hospital",
+            )
 
-        amenities = st.number_input(
-            "Amenities score (1–10)", 1, 10,
-            step=1, key="amenities",
-        )
+        with col2:
 
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+            location_rating = st.number_input(
+                "Location rating (1–10)",
+                min_value=1,
+                max_value=10,
+                step=1,
+                key="location_rating",
+            )
+
+            amenities = st.number_input(
+                "Amenities score (1–10)",
+                min_value=1,
+                max_value=10,
+                step=1,
+                key="amenities",
+            )
+
+
+    st.html('<div style="height:10px"></div>')
 
     submitted = st.form_submit_button(
-        "✨  Calculate Estimated Property Price",
+        "Generate property price estimate  →",
         use_container_width=True,
     )
 
@@ -585,6 +928,7 @@ with st.form("property_form"):
 # --------------------------------------------------
 
 if submitted:
+
     property_data = {
         "City": city,
         "Locality": locality.strip(),
@@ -602,7 +946,7 @@ if submitted:
     }
 
     try:
-        with st.spinner("Analyzing your property..."):
+        with st.spinner("Analyzing your property details..."):
             prediction = predict_price(property_data)
 
         st.session_state.prediction_result = prediction
@@ -619,36 +963,43 @@ if submitted:
 # --------------------------------------------------
 
 if st.session_state.prediction_result is not None:
+
     result = st.session_state.prediction_result
     details = st.session_state.prediction_inputs
 
-    st.markdown(
-        """
-        <div class="section-band green">
-            <div class="section-number">04</div>
-            <div>
-                <div class="section-name">Your prediction</div>
-                <div class="section-help">Your model-generated estimate is ready</div>
+    st.html("""
+    <div class="section-heading">
+        <div class="section-number">04</div>
+        <div>
+            <div class="section-title">Your property estimate</div>
+            <div class="section-description">
+                Your model-generated result is ready.
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    </div>
+    """)
 
-    st.markdown(
-        f"""
-        <div class="result-card">
-            <div class="result-label">ESTIMATED PROPERTY PRICE</div>
-            <div class="result-price">₹{format_indian_number(result)}</div>
-            <div class="result-description">
-                Successfully generated using the trained Gradient Boosting model.
-            </div>
+    st.html(f"""
+    <div class="result-card">
+        <div class="result-label">
+            ESTIMATED PROPERTY PRICE
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
-    st.markdown("### 📋 Property summary")
+        <div class="result-price">
+            ₹{format_indian_number(result)}
+        </div>
+
+        <div class="result-description">
+            Generated using your trained Gradient Boosting model.
+        </div>
+    </div>
+    """)
+
+    st.html("""
+    <div class="page-title" style="font-size:23px">
+        Property summary
+    </div>
+    """)
 
     summary = [
         ("Location", f"{details['Locality']}, {details['City']}"),
@@ -659,22 +1010,24 @@ if st.session_state.prediction_result is not None:
         ("Furnishing", details["Furnishing_Status"]),
     ]
 
-    cols = st.columns(3)
+    columns = st.columns(3)
 
     for index, (label, value) in enumerate(summary):
-        with cols[index % 3]:
-            st.markdown(
-                f"""
-                <div class="summary-box">
-                    <div class="summary-label">{label}</div>
-                    <div class="summary-value">{value}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+
+        safe_label = html.escape(str(label))
+        safe_value = html.escape(str(value))
+
+        with columns[index % 3]:
+
+            st.html(f"""
+            <div class="summary-box">
+                <div class="summary-label">{safe_label}</div>
+                <div class="summary-value">{safe_value}</div>
+            </div>
+            """)
 
     st.warning(
-        "Currency and price unit in the original dataset are unverified. "
+        "The original dataset's currency and price unit are unverified. "
         "The ₹ symbol is an assumed display format only. "
         "This is an educational model estimate, not a verified market valuation."
     )
@@ -686,34 +1039,23 @@ if st.session_state.prediction_result is not None:
     )
 
 else:
-    st.markdown(
-        """
-        <div style="
-            background:linear-gradient(100deg,#DCE8FC,#E0F1E4);
-            border-radius:16px;
-            padding:23px;
-            text-align:center;
-            color:#31517B;
-            font-size:15px;
-            font-weight:700;
-            margin-top:20px;">
-            ✨ Your prediction will appear here after you submit the form.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+
+    st.html("""
+    <div class="empty-state">
+        Your estimated property price will appear here
+        after you complete and submit the form.
+    </div>
+    """)
 
 
 # --------------------------------------------------
 # FOOTER
 # --------------------------------------------------
 
-st.markdown(
-    """
-    <div class="footer">
-        <b>PROPERTY AI · SMART PRICE PREDICTOR</b><br>
-        Powered by Machine Learning · Built with Streamlit
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+st.html("""
+<div class="footer">
+    <b>PROPERTY AI · SMART PRICE PREDICTOR</b>
+    <br>
+    Machine Learning powered property price estimation
+</div>
+""")
