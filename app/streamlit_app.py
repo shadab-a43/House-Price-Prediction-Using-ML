@@ -1054,8 +1054,8 @@ else:
 
 st.html("""
 <div class="footer">
-    <b>PROPERTY AI · SMART PRICE PREDICTOR</b>
-    <br>
-    Machine Learning powered property price estimation
+    <p>Built with ❤️ by <strong>Shadab</strong></p>
+    <p>House Price Prediction using Machine Learning</p>
+    <small>© 2026 Shadab. All rights reserved.</small>
 </div>
 """)
