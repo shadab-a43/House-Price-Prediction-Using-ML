@@ -1,5 +1,10 @@
 # 🏡 House Price Prediction Using Machine Learning
 
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
 A Machine Learning-based web application that predicts house prices using property details and location-related features. The project uses multiple regression algorithms, model evaluation, and hyperparameter tuning to select the best-performing model.
 
 ## 📌 Project Overview
@@ -233,8 +238,6 @@ The following visualizations are available in `reports/figures/`:
 git clone https://github.com/shadab-a43/House-Price-Prediction-Using-ML.git
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username.
-
 ### Step 2: Navigate to the Project Folder
 
 ```bash
@@ -305,11 +308,13 @@ This project is intended for educational and demonstration purposes and should n
 
 **Shadab**
 
-B.Tech – Computer Science and Engineering
+B.Tech – Computer Science and Engineering (AI/ML)
+
 
 ## 📄 License
 
-This project is available for educational and learning purposes. Add a formal open-source license if you intend to distribute it under specific reuse terms.
+No license has been specified for this project.
+All rights are reserved by the author.
 
 ---
 
