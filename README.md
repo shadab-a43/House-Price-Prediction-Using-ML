@@ -230,7 +230,7 @@ The following visualizations are available in `reports/figures/`:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/House-Price-Prediction-Using-ML.git
+git clone https://github.com/shadab-a43/House-Price-Prediction-Using-ML.git
 ```
 
 Replace `YOUR-USERNAME` with your GitHub username.
