@@ -1,6 +1,6 @@
 # 🏡 House Price Prediction Using Machine Learning
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
@@ -85,6 +85,11 @@ House-Price-Prediction-Using-ML/
 │   ├── HYPERPARAMETER_TUNING.md
 │   ├── FINAL_MODEL_EVALUATION.md
 │   └── DEPLOYMENT_PREPARATION.md
+│
+├── screenshots/
+│   ├── home.png
+│   ├── prediction.png
+│   └── property_summary.png
 │
 ├── src/
 │   ├── data_preprocessing.py
@@ -197,12 +202,15 @@ The final model was evaluated on 1,500 previously unseen test samples.
 ## 🖥️ Application Screenshots
 
 ### Home Page
+
 ![Home Page](screenshots/home.png)
 
 ### Prediction Result
+
 ![Prediction Result](screenshots/prediction.png)
 
 ### Property Summary
+
 ![Property Summary](screenshots/property_summary.png)
 
 ### Understanding the Results
@@ -230,7 +238,9 @@ The following visualizations are available in `reports/figures/`:
 
 - Python 3.10 or later
 - pip
-- Git (optional)
+- Git (required for cloning the repository)
+
+Alternatively, you can download the repository as a ZIP file from GitHub.
 
 ### Step 1: Clone the Repository
 
@@ -250,24 +260,20 @@ cd House-Price-Prediction-Using-ML
 python -m venv .venv
 ```
 
-### Step 4: Activate the Virtual Environment
+### Step 4: Install Dependencies
 
 **Windows PowerShell:**
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Step 5: Install Dependencies
+### Step 5: Run the Application
 
-```bash
-pip install -r requirements.txt
-```
+**Windows PowerShell:**
 
-### Step 6: Run the Application
-
-```bash
-streamlit run app/streamlit_app.py
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
 The application will open in your browser. If it does not open automatically, visit:
@@ -275,6 +281,12 @@ The application will open in your browser. If it does not open automatically, vi
 ```text
 http://localhost:8501
 ```
+
+### Note
+
+- The virtual environment keeps project dependencies separate from other Python projects.
+- No manual virtual environment activation is required with the commands above.
+- Make sure Python is installed before following these steps.
 
 ## 💻 How to Use
 
@@ -310,10 +322,11 @@ This project is intended for educational and demonstration purposes and should n
 
 B.Tech – Computer Science and Engineering (AI/ML)
 
+GitHub: [shadab-a43](https://github.com/shadab-a43)
 
 ## 📄 License
 
-No license has been specified for this project.
+No license has been specified for this project.  
 All rights are reserved by the author.
 
 ---
