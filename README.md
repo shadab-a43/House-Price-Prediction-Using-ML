@@ -189,6 +189,17 @@ The final model was evaluated on 1,500 previously unseen test samples.
 | Root Mean Squared Error (RMSE) | 1,540,305.31 |
 | R² Score | 0.971890 |
 
+## 🖥️ Application Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Prediction Result
+![Prediction Result](screenshots/prediction.png)
+
+### Property Summary
+![Property Summary](screenshots/property_summary.png)
+
 ### Understanding the Results
 
 - **MAE:** Measures the average absolute difference between actual and predicted prices.
