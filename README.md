@@ -322,7 +322,8 @@ This project is intended for educational and demonstration purposes and should n
 
 B.Tech – Computer Science and Engineering (AI/ML)
 
-GitHub: [shadab-a43](https://github.com/shadab-a43)
+- GitHub: [shadab-a43](https://github.com/shadab-a43)
+- LinkedIn: [in/shadab606681](https://www.linkedin.com/in/shadab606681/)
 
 ## 📄 License
 
